@@ -1,0 +1,1 @@
+export default function StatCard({label,value,icon,trend,accent=''}){return <div className={`stat-card ${accent}`}><div className="stat-icon"><i className={`bi ${icon}`}/></div><div><div className="stat-label">{label}</div><div className="stat-value">{value}</div>{trend&&<div className="stat-trend">{trend}</div>}</div></div>}

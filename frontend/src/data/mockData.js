@@ -1,0 +1,11 @@
+export const damageTypes=['Pothole','Longitudinal Crack','Transverse Crack','Alligator Crack'];
+export const severities=['Low','Medium','High','Critical'];
+export const statuses=['Pending','AI Verified','Assigned','In Progress','Resolved','Rejected'];
+const imgs=['https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1545459720-aac8509eb02c?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80'];
+const places=[['Ahmedabad','Gujarat',23.0225,72.5714],['Rajkot','Gujarat',22.3039,70.8022],['Gandhinagar','Gujarat',23.2156,72.6369],['Bengaluru','Karnataka',12.9716,77.5946],['Mysuru','Karnataka',12.2958,76.6394],['Hubballi','Karnataka',15.3647,75.1240],['Surat','Gujarat',21.1702,72.8311],['Vadodara','Gujarat',22.3072,73.1812]];
+export const reports=Array.from({length:18},(_,i)=>{const p=places[i%places.length],d=damageTypes[i%damageTypes.length],s=severities[(i*3)%severities.length],status=statuses[i%statuses.length];return {id:`SR-${String(123+i).padStart(6,'0')}`,damage:d,severity:s,confidence:82+(i%18),status,location:`${p[0]}, ${p[1]}`,address:`Main Road, ${p[0]}`,lat:p[2]+((i%5)-2)*.003,lng:p[3]+((i%7)-3)*.003,date:`2026-09-${String(8+(i%18)).padStart(2,'0')}`,user:['Arun Kumar','Priya S','Rahul M','Kiran P'][i%4],description:`Demo report describing a ${d.toLowerCase()} observed on a busy urban road.`,image:imgs[i%imgs.length],timeline:['Report Submitted','AI Analysis','AI Verified','Assigned','Repair In Progress','Resolved'].map((label,j)=>({label,done:j<Math.min(2+(i%5),6)}))};});
+export const dashboardStats={total:12,pending:3,inProgress:2,resolved:7};
+export const statusData=[{name:'Pending',value:3},{name:'AI Verified',value:2},{name:'Assigned',value:2},{name:'In Progress',value:2},{name:'Resolved',value:7},{name:'Rejected',value:1}];
+export const damageData=damageTypes.map((name,i)=>({name,value:[7,4,3,4][i]}));
+export const severityData=severities.map((name,i)=>({name,value:[5,8,6,2][i]}));
+export const trendData=[{name:'Apr',reports:5},{name:'May',reports:8},{name:'Jun',reports:12},{name:'Jul',reports:16},{name:'Aug',reports:21},{name:'Sep',reports:26}];

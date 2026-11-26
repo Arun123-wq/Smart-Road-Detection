@@ -1,0 +1,1 @@
+export default function ReportTimeline({timeline}){return <div className="timeline">{timeline.map((x,i)=><div className={`timeline-item ${x.done?'done':''}`} key={x.label}><div className="timeline-dot">{x.done?<i className="bi bi-check"/>:i+1}</div><div><strong>{x.label}</strong><small>{x.done?'Completed':'Pending'}</small></div></div>)}</div>}

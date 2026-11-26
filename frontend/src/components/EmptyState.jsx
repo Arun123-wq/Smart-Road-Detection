@@ -1,0 +1,1 @@
+export default function EmptyState({title='No reports found',text='Try changing your filters or search terms.',icon='bi-inbox'}){return <div className="empty-state"><i className={`bi ${icon}`}/><h5>{title}</h5><p>{text}</p></div>}

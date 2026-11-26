@@ -1,0 +1,35 @@
+SMARTROAD AI - QUICK START (no Node.js / npm needed)
+====================================================
+The frontend is already built and is served by the backend.
+
+REQUIREMENT: Python 3.10+ (https://www.python.org/downloads/ - tick "Add to PATH")
+
+TIP: Unzip to a short folder OUTSIDE Downloads, e.g. C:\dev\SmartRoad-AI-Ready
+
+RUN (Windows)
+  1. Double-click start.bat   (or in PowerShell:  .\start.bat)
+  2. Browser opens http://localhost:8000
+  3. Login:  user@smartroad.ai / user123   |   admin@smartroad.ai / admin123
+
+If PowerShell blocks scripts, use Command Prompt (cmd) or double-click start.bat.
+
+RUN (macOS / Linux)
+  cd backend
+  python3 -m venv .venv && source .venv/bin/activate
+  pip install -r requirements.txt
+  uvicorn app.main:app --port 8000
+  Open http://localhost:8000
+
+MongoDB is OPTIONAL. Without it, data is saved in backend/data/store.json.
+
+REAL AI DETECTION (optional, ~2 GB download)
+  Double-click install-ai.bat once, then restart start.bat.
+  Without it, uploads are accepted but analysis reports "model missing"
+  (no fake results) and report submission is disabled.
+  Note: PyTorch may not be available for Windows on ARM; the app still runs.
+
+FRONTEND DEVELOPMENT (only if you want to edit the UI; needs Node 18+)
+  cd frontend
+  npm install
+  npm run dev        -> http://localhost:5173 (needs backend running on :8000)
+  npm run build      -> rebuilds frontend/dist

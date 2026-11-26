@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className="footer"><div className="container d-flex flex-wrap justify-content-between gap-3"><div><strong>🚧 SmartRoad AI</strong><div className="small text-muted">Demo civic-tech frontend for road damage reporting.</div></div><div className="small text-muted">© 2026 SmartRoad AI · Frontend Demo</div></div></footer>}

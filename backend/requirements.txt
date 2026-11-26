@@ -1,0 +1,11 @@
+# Core API (light, installs fast on any platform incl. Windows ARM)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+python-multipart>=0.0.20,<1
+python-dotenv>=1,<2
+pymongo>=4.10,<5
+pydantic>=2.9,<3
+python-jose[cryptography]>=3.3,<4
+email-validator>=2.2,<3
+numpy>=1.26,<3
+Pillow>=10,<12

@@ -1,0 +1,5 @@
+# Real AI detection (heavy, ~2 GB). Optional: the app runs without it.
+ultralytics>=8.3,<9
+torch>=2.4,<3
+transformers>=4.45,<5
+huggingface_hub>=0.27,<1

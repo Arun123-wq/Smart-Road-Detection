@@ -1,0 +1,12 @@
+import axios from 'axios';
+export const API_URL=import.meta.env.VITE_API_URL||'http://localhost:8000/api';
+export const api=axios.create({baseURL:API_URL});
+api.interceptors.request.use(config=>{const token=localStorage.getItem('smartroad_token');if(token)config.headers.Authorization=`Bearer ${token}`;return config;});
+export const login=(payload)=>api.post('/auth/login',payload);
+export const register=(payload)=>api.post('/auth/register',payload);
+export const getReports=()=>api.get('/reports');
+export const getReportById=(id)=>api.get(`/reports/${id}`);
+export const createReport=(formData)=>api.post('/reports',formData,{headers:{'Content-Type':'multipart/form-data'}});
+export const updateReportStatus=(id,status)=>api.patch(`/reports/${id}/status`,{status});
+export const getDashboardStats=()=>api.get('/dashboard/stats');
+export const analyzeImage=(formData)=>api.post('/ai/analyze',formData,{headers:{'Content-Type':'multipart/form-data'}});
